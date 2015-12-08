@@ -1,3 +1,5 @@
+vue-chat工程链接：https://github.com/Coffcer/vue-chat
+
 ##浏览器渲染过程:
 
 每个组件都有相应的tpl模版，less和js。还有chat主体部分和store存储部分。通过webpack组织这些内容。
