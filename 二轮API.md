@@ -1,5 +1,6 @@
 # 用户界面： #
 ## 1、用户首页 ##
+
 ### 用户注册： ###
 （1）检测用户是否存在
 
@@ -16,17 +17,11 @@
 	POST /api/users/login
 	具体不变，多了用户头像返回：user_head 是一个URL
 
-### 用户参加社团个数： ###
+### 用户参加社团个数和报名活动个数： ###
  登陆以后在头像下面显示的那个
 
-	GET /api/:u_id/clubs/num
-	返回：json, num: 参加社团个数
-
-### 用户报名活动个数: ###
- 登陆以后在头像下面显示的那个
-
-	GET /api/:u_id/articles/activities/num
-	返回：json, num: 报名活动个数
+	GET /api/users/statistics
+	返回：json, club_num: 参加社团个数; activity_num: 报名活动个数
 
 ### 所有文章展示 ###
 包括咨询和活动，按照时间顺序一次返回十个
@@ -76,12 +71,13 @@
 	:content 评论详情 :time 评论时间 :comment_id 评论id
 
 ### 对当前文章评论： ###
+用户发送站内信通知社团？考虑是否需要
 	POST /api/articles/:article_id/comments/create
 	要求登陆 即headers中要有 uid 和token
 	body中以json格式 :content 评论内容
 	返回200评论成功，404发送失败
 
-### 报名 ###
+### 报名活动 ###
 	暂定于之前相同即可，前端可以考虑弹出一个输入框，用户可以输入备注等
 	
 	
@@ -178,6 +174,7 @@
 以下均要求登陆 即headers中要有uid和token
 	
 ### 已报名活动列表 ###
+这个按照时间顺序返回，即最前面显示的应当是最新报名的活动，另外这里应当可以有链接可以指向相关活动的页面？
 	GET /api/users/articles/activities/all
 	返回json: 
 	:txt指向一堆数据，其中每组数据为：
@@ -192,21 +189,26 @@
 	
 	
 	
-## 6、已报名社团 ##
+## 6、已加入社团 ##
 以下均要求登陆 即headers中要有uid和token
 
-### 已报名活动列表 ###
+### 已加入社团列表 ###
+这里已加入和审批中都会显示出来
 	GET /api/users/clubs/all
 	返回json:
 	:txt指向一堆数据，其中每组数据为：
 	:name 社团名 :head_url 社团头像 :club_id 社团id(不是社团uid)
 	:status 0审批中，1已加入
 
-### 取消报名 ###
-	GET /api/users/clubs/cancel/:club_id
+### 退出社团 ###
+后端发送站内信通知社团
+
+	POST /api/users/clubs/cancel/:club_id
+	请求body中放json，reason: 原因什么的	
 	返回200取消成功，404取消失败
 	
-	
+## 7、站内信页面 ##
+展示收到的站内信，已读未读，发送站内信，回复站内信，站内信之间的回复关系，展示出来？就是发送和回复什么的　考虑是否需要什么黑名单之类的= =？
 	
 	
 	
@@ -224,28 +226,37 @@
 	:uid 学生学号 :name 学生姓名 :phone_num 手机号 :email email
 	:time　入社时间 :user_head 头像
 	
-### 发送email ###
-	POST /api/clubs/members/sendemail
-	请求中body json格式 uids 发送的学生学号 content 通知内容
-	返回200发送成功，404发送失败
-	
-### 发送短信 ###
-	POST /api/clubs/members/sendmessage
-	请求中body json格式 uids 发送的学生学号 content 通知内容
-	返回200发送成功，404发送失败
+### 发送通知 ###
+短信，email，站内信均通过这个API（如果合到一起不方便可以跟后端说将API分开）
 
-#### 导出名单 ####
-	具体实现方式待讨论
+	POST /api/clubs/infrom
+	请求中body json格式 uids 发送的学生学号 content 通知内容
+	type 数字 0表示站内信 1表示信息 2表示email
+	返回200发送成功，404发送失败（各种可能的错误原因= =？）
+	402 表示短信剩余条数已经不够了 
+	405 表示选中的某些用户的邮箱或者手机未认证：看你选的是短信还是email，返回内容中以json
+	返回未认证用户名单 :users[] 然后里面是一堆用户的信息 包括 name： 姓名；stu_num：即用户的uid
+	
+
+### 导出名单 ###
+
+具体实现方式待讨论，另外这个API应当也可以用于活动报名处
+
 	POST /api/clubs/users/export
 	请求中body json格式 uids 发送的学生学号
+	返回方式待定
+
+### 强制退社 ###
+强制让某些社员退社
 	
-	
-	
+	POST /api/clubs/members/forcequit
+	请求中body json格式 uids 发送的学生学号 reason 原因
+	返回200发送成功，404发送失败
 	
 	
 ## 2、社员审批 ##
 
-### 申请人 ###
+### 申请人列表 ###
 	GET /api/clubs/members/apply
 	返回json：
 	:txt指向一堆数据，其中每组数据为：
@@ -253,10 +264,14 @@
 	:reason 报名理由 :user_head 头像
 
 ### 同意 ###
+学生收到站内信通知
+
 	GET /api/clubs/members/apply/accept/:user_id
 	返回200发送成功，404发送失败
 
 ### 不同意 ###
+学生收到站内信通知
+	
 	POST /api/clubs/members/apply/refuse/:user_id
 	请求body json格式 :reason 拒绝原因
 	返回200发送成功，404发送失败
@@ -266,6 +281,8 @@
 	
 	
 ## 3、活动，咨询 ##
+
+前端在做的时候如果有需要记得通知后端修改。这一部分不知道前端具体的组织形式，应该需要修改
 
 ### 创建新活动，咨询 ###
 创建大部分与之前相同，请求中body比之前多两个值：
@@ -306,6 +323,8 @@
 	:content 评论详情 :time 评论时间 :comment_id 评论id
 
 ### 回复评论： ###
+发送站内信给用户通知收到一则回复？
+
 	POST /api/clubs/articles/:article_id/comments/reply/:comment_id
 	请求body json格式 :reply 回复内容
 	
@@ -313,4 +332,23 @@
 	
 	
 ## 4、社团信息 ##
-暂定
+返回社团信息，社团介绍，返回支付宝二维码，增加通知，更改头像，社团密码，设置社团介绍，设置四张图片
+
+
+
+
+
+
+
+
+## 5、通知页面 ##
+可以查找以往通知， 对于以往通知继续发送通知
+
+
+
+
+
+
+## 6、站内信页面 ##
+与用户的站内信页面应当相同？展示收到的站内信，已读未读，发送站内信，回复站内信，站内信之间的回复关系，展示出来？就是发送和回复什么的　考虑是否需要什么黑名单之类的= =？
+
