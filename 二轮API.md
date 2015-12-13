@@ -71,12 +71,12 @@
 	:content 评论详情 :time 评论时间 :comment_id 评论id
 	
 
-### 对当前文章评论： ###
-用户发送站内信通知社团？考虑是否需要
+### 对当前文章的评论或者对评论的回复： ###
+发表评论或回复，如果是评论的回复则同时发送系统通知给被回复的用户
 
 	POST /api/articles/:article_id/comments/create
 	要求登陆 即headers中要有 uid 和token
-	body中以json格式 :content 评论内容 :comment_id 如果是回复某个评论
+	body中以json格式 :content 评论内容 :reply_id 如果>1则查找该id对应用户，向其发送站内信
 	返回200评论成功，404发送失败
 
 ### 报名活动 ###
@@ -214,6 +214,12 @@
 ## 7、站内信页面 ##
 展示收到的站内信，已读未读
 	
+### 查看站内信 ###
+查看所有未读站内信
+
+	POST /api/users/webmails/readall
+	请求header里存放用户token
+	返回json格式的所有未读站内信的社团名称、内容（修改为已读状态）
 	
 	
 # 社团界面 #
@@ -356,3 +362,10 @@
 ## 6、站内信页面 ##
 与用户的站内信页面相同 展示收到的站内信，已读未读
 
+### 创建站内信 ###
+向涉及的所有用户发送站内信
+
+	POST /api/clubs/webmails/postmails
+	请求header里存放社团UID与token
+	    body中存放json格式的字符串——保存用户的id
+	向所有用户每人发送站内信相关内容（状态为未读）
