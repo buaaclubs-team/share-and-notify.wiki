@@ -335,8 +335,10 @@
 ### 回复评论： ###
 发送站内信给用户通知收到一则回复？
 
-	POST /api/clubs/articles/:article_id/comments/reply/:comment_id
+	POST /api/clubs/articles/:article_id/comments/:comment_id/reply/:reply_id
 	请求body json格式 :reply 回复内容
+	   commet_id为该回复的id
+	   reply_id为回复的那条评论的id
 	
 
 	
