@@ -75,8 +75,9 @@
 发表评论或回复，如果是评论的回复则同时发送系统通知给被回复的用户, 后端判断如果commnet_id不等于-1则查找该comment_id评论对应用户，向其发送站内信
 
 	POST /api/users/clubs/articles/:article_id/comments/reply/:reply_id
+	：reply_id为被回复的评论的id，如果是新创建的一条回复，则该处填写-1；
 	要求登陆 即headers中要有 uid 和token
-	body中以json格式 :content 评论内容 ：reply_id为被回复的评论的id，如果是新创建的一条回复，则该处填写-1；
+	body中以json格式 :content 评论内容 
 	返回200评论成功，404发送失败
 
 ### 报名活动 ###
