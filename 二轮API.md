@@ -14,8 +14,32 @@
 	具体不变，成功后多了用户头像返回：user_head 是一个URL
 
 ### 用户登陆： ###
+
 	POST /api/users/login
 	具体不变，多了用户头像返回：user_head 是一个URL
+
+### 忘记密码: ###
+（1）以邮箱方式, 后端会给用户email发送邮件，用户点击邮件应当进入修改密码页面(页面跳转由后端做)
+
+	POST /api/users/forgetpassword/email
+	请求body体： 以json方式 :stu_num 学号
+	返回200，发送成功 返回404，找不到该用户 返回401 用户邮箱未验证
+	
+	用户点击邮件中的链接自动转跳到修改密码页面
+	GET /api/users/forgetpassword/email/verify/:hash_code	
+（2）以手机发送验证码方式，后端给用户发送验证码，前端接收用户发送的验证码后，如果返回正确，则进入修改密码界面
+
+	发送验证码
+
+	POST /api/users/forgetpassword/phone_num/send
+	请求body中：json格式 :stu_num 学号
+	返回200，发送成功 返回404，找不到该用户 返回401 用户手机号未验证
+
+	验证验证码
+
+	POST /api/users/forgetpassword/phone_num/verify
+	请求中body中： json格式 :stu_num 学号 :code 将验证码hash之后发送
+	返回200，发送成功 返回404，找不到该用户 返回401 用户手机号未验证
 
 ### 用户参加社团个数和报名活动个数： ###
  登陆以后在头像下面显示的那个
@@ -115,20 +139,21 @@
 ### 手机验证 ###
 (1) 发送验证码
 
-	GET /api/users/phone_num/verify/code
+	POST /api/users/phone_num/verify/code
+	请求body中：json格式 :stu_num(即用户的uid, 学号) :phone_num 手机号 
 	返回200发送成功，404发送失败
 
 (2) 验证验证码
 
 	POST /api/users/phone_num/verify
-	请求中body中： json格式 :code 放置验证码
-
+	请求中body中： json格式 :stu_num 学号 :code 将验证码hash之后发送
 	返回200验证成功，404验证失败
 	
 ### 邮箱验证 ###
 （1）发送验证邮件
 
-	GET /api/users/email/verify/
+	POST /api/users/email/verify/
+	请求body中: json格式 :stu_num(即用户的uid) :email 用户email
 	返回200发送成功，404发送失败
 
 （2）验证，这个部分不需要前端做
