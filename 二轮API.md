@@ -137,11 +137,11 @@
 
 	
 ### 手机验证 ###
-(1) 发送验证码 这里的具体实现方式需要前后端交流
+(1) 发送验证码
 
 	POST /api/users/phone_num/verify/code
 	请求body中：json格式 :stu_num(即用户的uid, 学号) :phone_num 手机号 
-	返回200发送成功，404（找不到用户）
+	返回200发送成功，404发送失败
 
 (2) 验证验证码
 
@@ -244,8 +244,15 @@
 查看所有未读站内信
 
 	POST /api/users/webmails/readall
-	请求header里存放用户token
-	返回json格式的所有未读站内信的社团名称、内容（修改为已读状态）
+	请求header里存放用户 uid token
+	返回json格式的所有站内信的社团名称、内容（前端只显示部分内容，并且区分已读未读）
+
+### 查看某个站内信 ###
+查看一个站内信
+
+	POST /api/users/webmails/readone/:webmail_id
+	请求header里存放用户 uid token
+	返回json格式的该站内信的社团名称、内容（前端显示全部内容，若该站内信之前未读则）
 	
 	
 # 社团界面 #
