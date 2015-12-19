@@ -400,5 +400,13 @@
 查看所有未读站内信
 
 	POST /api/clubs/webmails/readall
-	请求header里存放用户token
-	返回json格式的所有未读站内信的社团名称、内容（修改为已读状态）
+	请求header里存放用户 uid token
+	返回json格式的所有站内信的社团名称、内容（前端只显示部分内容，并且区分已读未读）
+
+### 查看某个站内信 ###
+查看一个站内信
+
+	POST /api/clubs/webmails/readone/:webmail_id
+	请求header里存放用户 uid token
+	返回json格式的该站内信的社团名称、内容（前端显示全部内容，若该站内信之前未读则）
+	
