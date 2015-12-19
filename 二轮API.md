@@ -91,7 +91,8 @@
 	GET /api/articles/:article_id/comments
 	返回json:
 	:txt指向一堆数据，其中每组数据为：
-	:uid 评论人学号或者社团uid :name 评论人姓名或者社团名称 :user_head 评论人头像或者社团头像
+	:uid 评论人学号或者社团uid :type 1表示社团，0表示用户
+	:name 评论人姓名或者社团名称 :user_head 评论人头像或者社团头像
 	:content 评论详情 :time 评论时间 :comment_id 评论id
 	
 
@@ -149,11 +150,11 @@
 	请求中body中： json格式 :stu_num 学号 :code 将验证码hash之后发送
 	返回200验证成功，404验证失败
 	
-### 邮箱验证 ###
+### 修改邮箱或者邮箱验证 ###
 （1）发送验证邮件
 
 	POST /api/users/email/verify/
-	请求body中: json格式 :stu_num(即用户的uid) :email 用户email
+	请求body中: json格式 :stu_num(即用户的uid) :email 用户email（如果修改邮箱，这里就放修改后的，如果不修改只验证，就放原来的）
 	返回200发送成功，404发送失败
 
 （2）验证，这个部分不需要前端做
@@ -309,13 +310,13 @@
 ### 同意 ###
 学生收到站内信通知
 
-	GET /api/clubs/members/apply/accept/:user_id
+	GET /api/clubs/members/apply/accept/:uid(此处uid是那个学生的uid)
 	返回200发送成功，404发送失败
 
 ### 不同意 ###
 学生收到站内信通知
 	
-	POST /api/clubs/members/apply/refuse/:user_id
+	POST /api/clubs/members/apply/refuse/:uid(此处uid是那个学生的uid)
 	请求body json格式 :reason 拒绝原因
 	返回200发送成功，404发送失败
 
