@@ -26,7 +26,7 @@
 	返回200，发送成功 返回404，找不到该用户 返回401 用户邮箱未验证
 	
 	用户点击邮件中的链接自动转跳到修改密码页面
-	GET /api/users/forgetpassword/email/verify/:hash_code	
+	GET /api/users/forgetpassword/email/verify/:uid/:hash_code	
 （2）以手机发送验证码方式，后端给用户发送验证码，前端接收用户发送的验证码后，如果返回正确，则进入修改密码界面
 
 	发送验证码
@@ -155,12 +155,12 @@
 
 	POST /api/users/email/verify/
 	请求body中: json格式 :stu_num(即用户的uid) :email 用户email（如果修改邮箱，这里就放修改后的，如果不修改只验证，就放原来的）
-	返回200发送成功，404发送失败
+	返回200发送成功，404用户不存在
 
-（2）验证，这个部分不需要前端做
+（2）验证，这个部分需要前端配合，认证成功页面需要加入一些信息，由后端通过
 
 	用户点击邮件中的链接自动转跳到认证成功页面
-	GET /api/users/email/verify/:hash_code
+	GET /api/users/email/verify/:uid/:hash_code
 
 	
 ### 修改密码 ###
