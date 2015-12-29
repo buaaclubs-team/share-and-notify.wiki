@@ -96,7 +96,7 @@
 	:content 评论详情 :time 评论时间 :comment_id 评论id
 	
 
-### 对当前文章的评论或者对评论的回复： ###
+### 对当前文章的评论或者对评论的回复： ###  （已测）
 发表评论或回复，如果是评论的回复则同时发送系统通知给被回复的用户, 后端判断如果commnet_id不等于-1则查找该comment_id评论对应用户，向其发送站内信
 
 	POST /api/users/articles/:article_id/comments/reply/:reply_id
@@ -242,14 +242,14 @@
 展示收到的站内信，已读未读
 	
 ### 查看站内信 ###
-查看所有未读站内信
+查看所有未读站内信     （已测）
 
 	POST /api/users/webmails/readall
 	请求header里存放用户 uid token
 	返回json格式的所有站内信的社团名称、内容（前端只显示部分内容，并且区分已读未读）
 
 ### 查看某个站内信 ###
-查看一个站内信
+查看一个站内信       （已测）
 
 	POST /api/users/webmails/usergetcontent/:webmail_id
 	请求header里存放用户 uid token
@@ -359,7 +359,7 @@
 	:uid 学生学号 :name 学生姓名 :phone_num 手机号 :email email
 	:time　报名时间 :content 备注 :user_head 头像
 
-### 获得当前文章的评论： ###
+### 获得当前文章的评论： ###     
 	GET /api/articles/:article_id/comments
 	返回json:
 	:txt指向一堆数据，其中每组数据为：
@@ -367,7 +367,7 @@
 	:content 评论详情 :time 评论时间 :comment_id 评论id
 
 ### 回复评论： ###
-发送站内信给用户通知收到一则回复？
+发送站内信给用户通知收到一则回复？     （已测）
 
 	POST /api/clubs/articles/:article_id/comments/reply/:reply_id
 	请求body json格式 :reply 回复内容
@@ -398,14 +398,14 @@
 与用户的站内信页面相同 展示收到的站内信，已读未读
 
 ### 查看站内信 ###
-查看所有未读站内信
+查看所有未读站内信                （已测）
 
 	POST /api/clubs/webmails/readall
 	请求header里存放用户 uid token
 	返回json格式的所有站内信的社团名称、内容（前端只显示部分内容，并且区分已读未读）
 
 ### 查看某个站内信 ###
-查看一个站内信
+查看一个站内信                   （已测）
 
 	POST /api/clubs/webmails/clubgetcontent/:webmail_id
 	请求header里存放用户 uid token
