@@ -310,14 +310,17 @@
 ### 同意 ###
 学生收到站内信通知
 
-	GET /api/clubs/members/apply/accept/:uid(此处uid是那个学生的uid)
+	GET /api/clubs/members/apply/accept
+	headres里   :uid(社团账号)
+	body里   存放一个Json数组，各个元素为学号 :uids
 	返回200发送成功，404发送失败
 
 ### 不同意 ###
 学生收到站内信通知
 	
-	POST /api/clubs/members/apply/refuse/:uid(此处uid是那个学生的uid)
-	请求body json格式 :reason 拒绝原因
+	POST /api/clubs/members/apply/refuse
+	headres里   :uid(社团账号)
+	body里   存放一个Json数组 :uids  :reason 拒绝原因
 	返回200发送成功，404发送失败
 
 	
