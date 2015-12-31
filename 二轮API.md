@@ -175,8 +175,7 @@
 ## 4、社团列表（社团广场之类的） ##
 
 ### 返回社团列表 ###    
-返回几个或者全部？
-
+一次返回20个
 	GET /api/users/clubs/abstract/:page_id
 	返回json: 
 	:txt指向一堆数据，其中每组数据为：
@@ -184,9 +183,10 @@
 	:category 社团类型
 
 ### 社团活动列表: ###
-与社团页面调用API相同，仅包括活动，按照时间顺序一次返回十个
+返回一个社团的，与社团页面调用API相同，仅包括活动，按照时间顺序一次返回十个
 
 	GET /api/articles/activities/:page_id
+        header 存放club_account
 	返回方式与一轮相同
 	
 ### 报名社团： ###          （已测）
