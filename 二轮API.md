@@ -164,8 +164,8 @@
 	
 ## 4、社团列表（社团广场之类的） ##
 
-### 返回社团列表 ###    
-一次返回20个  
+### 返回社团列表 ###                  
+一次返回20个  ##XCC
 
 	GET /api/users/clubs/abstract/:page_id
 	返回json: 
@@ -173,8 +173,8 @@
 	:name 社团名 :head_url 社团头像
 	:category 社团类型
 
-### 社团活动列表: ###
-返回一个社团的，与社团页面调用API相同，仅包括活动，按照时间顺序一次返回十个
+### 社团活动列表: ###    
+返回一个社团的，与社团页面调用API相同，仅包括活动，按照时间顺序一次返回十个   ##xcc 
 
 	GET /api/articles/activities/:page_id
         header 存放club_account
