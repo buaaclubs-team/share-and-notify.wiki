@@ -48,22 +48,12 @@
 	返回：json, club_num: 参加社团个数; activity_num: 报名活动个数
 
 ### 所有文章展示 ###
-包括咨询和活动，按照时间顺序一次返回十个
+包括咨询和活动，按照时间顺序一次返回5个
 
-	GET /api/articles/:page_id
+	GET /api/articles/:page_id/:club_id/:kind
+	:club_id 社团账号  当为“-1”时，代表查看所有社团的文章； :kind 为0时查看活动，为1时查看咨询，为2时均查看
 	返回方式与一轮相同
 
-### 所有咨询展示 ###
-仅包括咨询，按照时间顺序一次返回十个
-
-	GET /api/articles/news/:page_id
-	返回方式与一轮相同
-
-### 所有活动展示 ###
-仅包括活动，按照时间顺序一次返回十个
-
-	GET /api/articles/activities/:page_id
-	返回方式与一轮相同
 
 	
 	
@@ -342,16 +332,12 @@
 	:date：活动截止日期 :type：0是新闻，1是活动
 
 ### 所有咨询展示 ###
-仅包括咨询，按照时间顺序一次返回十个
+包括咨询和活动，按照时间顺序一次返回5个
 
-	GET /api/articles/news/:page_id
+	GET /api/articles/:page_id/:club_id/:kind
+	:club_id 社团账号  当为“-1”时，代表查看所有社团的文章； :kind 为0时查看活动，为1时查看咨询，为2时均查看
 	返回方式与一轮相同
 
-### 所有活动展示 ###
-仅包括活动，按照时间顺序一次返回十个
-
-	GET /api/articles/activities/:page_id
-	返回方式与一轮相同
 
 ### 当前活动已报名名单 ###
 社团使用版本，因为进行了身份验证，可以给隐私信息
