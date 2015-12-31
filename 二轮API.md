@@ -174,7 +174,7 @@
 	
 ## 4、社团列表（社团广场之类的） ##
 
-### 返回社团列表 ###
+### 返回社团列表 ###    
 返回几个或者全部？
 
 	GET /api/users/clubs/abstract/:page_id
@@ -261,7 +261,7 @@
 
 ## 1、社员管理 ##
 
-### 社员名单 ###
+### 社员名单 ###  #XCC
 不包括申请中的学生
 
 	GET /api/clubs/members/all
@@ -282,7 +282,7 @@
 	返回未认证用户名单 :users[] 然后里面是一堆用户的信息 包括 name： 姓名；stu_num：即用户的uid
 	
 
-### 导出名单 ###
+### 导出名单 ###  #XCC
 
 具体实现方式待讨论，另外这个API应当也可以用于活动报名处
 
@@ -290,7 +290,7 @@
 	请求中body json格式 uids 发送的学生学号
 	返回方式待定
 
-### 强制退社 ###
+### 强制退社 ###  #XCC
 强制让某些社员退社
 	
 	POST /api/clubs/members/forcequit
@@ -298,16 +298,16 @@
 	返回200发送成功，404发送失败
 	
 	
-## 2、社员审批 ##
+## 2、社员审批 ##  
 
-### 申请人列表 ###
+### 申请人列表 ###  
 	GET /api/clubs/members/apply
 	返回json：
 	:txt指向一堆数据，其中每组数据为：
 	:uid 学生学号 :name 学生姓名 :time　报名时间
 	:reason 报名理由 :user_head 头像
 
-### 同意 ###
+### 同意 ###  #XCC
 学生收到站内信通知
 
 	GET /api/clubs/members/apply/accept
@@ -315,7 +315,7 @@
 	body里   存放一个Json数组，各个元素为学号 :uids
 	返回200发送成功，404发送失败
 
-### 不同意 ###
+### 不同意 ###  #XCC
 学生收到站内信通知
 	
 	POST /api/clubs/members/apply/refuse
