@@ -189,7 +189,7 @@
 	GET /api/articles/activities/:page_id
 	返回方式与一轮相同
 	
-### 报名社团： ###
+### 报名社团： ###          （已测）
 	POST /api/users/clubs/apply/:club_id
 	请求body：json格式 :reason 申请理由
 	返回200发送成功，404发送失败
