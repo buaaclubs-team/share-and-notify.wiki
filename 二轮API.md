@@ -285,9 +285,9 @@
 ### 导出名单 ###  XCC
 
 具体实现方式待讨论，另外这个API应当也可以用于活动报名处 
-	POST /api/clubs/users/export
-	请求中body json格式 uids 发送的学生学号
-	返回方式待定
+	GET /api/clubs/users/export/:uid
+	uid为社团帐号
+	
 
 ### 强制退社 ###  XCC
 强制让某些社员退社 
