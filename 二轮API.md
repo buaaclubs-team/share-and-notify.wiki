@@ -165,9 +165,9 @@
 ## 4、社团列表（社团广场之类的） ##
 
 ### 按社团类别返回相应的社团列表 ###
-   GET /api/users/clubs/abstracts/category
-   header中category字段存放社团类别参数       科技类：kejilei  实践类：shijianlei 体育类：tiyulei
-   返回json: 
+   GET /api/users/clubs/abstracts/category     
+   header中category字段存放社团类别参数       科技类：kejilei  实践类：shijianlei 体育类：tiyulei        
+   返回json:       
 	:txt指向一堆数据，其中每组数据为：
 	:name 社团名 :head_url 社团头像
 	:category 社团类型
