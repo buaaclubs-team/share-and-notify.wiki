@@ -423,12 +423,13 @@
 ### 展示以往通知 ###
 按照时间顺序一次返回5个
 
-	GET /api/clubs/informs/:page_id
+	GET /api/clubs/informs/all
 	
-	返回：json格式
+	返回：json格式数组
 	uids:string Json格式存的一堆学生学号
 	content:string
 	type:0表示站内信 1表示信息 2表示email
+	time string 创建时间
 
 ### 继续发送通知 ###
 可以更改方式，和原来的不一样 然后用户是一样的，就是把之前收到的uids再放到这里的uids就可以了
@@ -450,12 +451,12 @@
 
 	POST /api/clubs/webmails/readall
 	请求header里存放用户 uid token
-	返回json格式的所有站内信的社团名称、内容（前端只显示部分内容，并且区分已读未读）
-
-### 查看某个站内信 ###
-查看一个站内信                   （已测）
-
-	POST /api/clubs/webmails/clubgetcontent/:webmail_id
-	请求header里存放用户 uid token
-	返回json格式的该站内信的社团名称、内容（前端显示全部内容，若该站内信之前未读则）
-	
+	返回json格式的所有站内信的信息，并且区分已读未读
+	:webmail_id int 站内信id
+	:sender_id int 社团id， 若为系统通知，则为-1
+	:sender_name:string
+	:receiver_id:int
+	:receiver_type:int 0:users 1:clubs
+	:content:string
+	:ifread int 0:not yet 1:already
+	:time string 创建时间
