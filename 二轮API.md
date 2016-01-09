@@ -322,7 +322,7 @@
 ### 同意 ###  XCC
 学生收到站内信通知 
 
-	GET /api/clubs/members/apply/accept
+	POST /api/clubs/members/apply/accept
 	headres里   :uid(社团账号)
 	body里   存放一个Json数组，各个元素为学号 :uids
 	返回200发送成功，404发送失败
