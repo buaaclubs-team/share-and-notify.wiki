@@ -20,6 +20,19 @@
 	返回：返回200验证成功，并以json格式返回姓名 :name姓名
 	返回404验证失败
 
+### 手机验证 ###
+(1) 发送验证码
+
+	POST /api/users/phone_num/verify/code
+	请求body中：json格式 :phone_num 手机号 
+	返回200发送成功，404发送失败
+
+(2) 验证验证码
+
+	POST /api/users/phone_num/verify
+	请求中body中： json格式 :phone_num 手机号 :code 将验证码hash之后发送
+	返回200验证成功，404验证失败, 401手机未发送验证码
+
 ### 用户登陆： ###
 
 	POST /api/users/login
@@ -132,20 +145,6 @@
 
 	上传图片存储到后端？然后后端将URL保存至该用户头像处？即后端处理图片处理。
 	另外是否需要在文章编辑页面提供图片存储功能？
-
-	
-### 手机验证 ###
-(1) 发送验证码
-
-	POST /api/users/phone_num/verify/code
-	请求body中：json格式 :phone_num 手机号 
-	返回200发送成功，404发送失败
-
-(2) 验证验证码
-
-	POST /api/users/phone_num/verify
-	请求中body中： json格式 :phone_num 手机号 :code 将验证码hash之后发送
-	返回200验证成功，404验证失败
 	
 ### 修改邮箱或者邮箱验证 ###
 （1）发送验证邮件
