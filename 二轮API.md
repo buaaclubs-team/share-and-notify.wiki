@@ -12,6 +12,13 @@
 
 	POST /api/register
 	具体不变，成功后多了用户头像返回：user_head 是一个URL
+ 
+(3) 实名验证
+
+	POST /api/users/register/checkiden
+	请求body体中： json格式 :stu_num 学号 :iden_num 身份证号
+	返回：返回200验证成功，并以json格式返回姓名 :name姓名
+	返回404验证失败
 
 ### 用户登陆： ###
 
