@@ -131,13 +131,13 @@
 (1) 发送验证码
 
 	POST /api/users/phone_num/verify/code
-	请求body中：json格式 :stu_num(即用户的uid, 学号) :phone_num 手机号 
+	请求body中：json格式 :phone_num 手机号 
 	返回200发送成功，404发送失败
 
 (2) 验证验证码
 
 	POST /api/users/phone_num/verify
-	请求中body中： json格式 :stu_num 学号 :code 将验证码hash之后发送
+	请求中body中： json格式 :phone_num 手机号 :code 将验证码hash之后发送
 	返回200验证成功，404验证失败
 	
 ### 修改邮箱或者邮箱验证 ###
