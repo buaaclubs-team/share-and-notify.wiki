@@ -215,7 +215,13 @@
 	GET /api/users/articles/activities/all
 	返回json: 
 	:txt指向一堆数据，其中每组数据为：
-	title：活动题目 :article_id 活动id
+	:article_title 活动题目 
+	:head_url 社团头像
+	:club_name 社团名称
+	:article_id 活动的article_id
+	:article_abstract 活动的概要
+	:time 活动发布时间
+
 
 #### 取消报名 ####
 	GET /api/users/articles/activities/cancel/:article_id
@@ -235,7 +241,7 @@
 	GET /api/users/clubs/all
 	返回json:
 	:txt指向一堆数据，其中每组数据为：
-	:name 社团名 :head_url 社团头像 :club_id 社团id(不是社团uid)
+	:name 社团名 :head_url 社团头像 :club_id 社团id(不是社团uid) :club_num 社团目前总人数
 	:status 0审批中，1已加入
 
 ### 退出社团 ###
